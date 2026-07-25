@@ -22,26 +22,28 @@ export function LandingNavbar() {
         {/* Desktop Navigation */}
         <nav className="hidden items-center gap-8 md:flex">
           {navItems.map((item) => (
-            <a
+            <Link
               key={item}
               href="#"
               className="text-sm font-medium text-foreground/80 hover:text-foreground"
             >
               {item}
-            </a>
+            </Link>
           ))}
         </nav>
 
         {/* Actions */}
         <div className="flex items-center gap-2">
           <Link href="/auth/login">
-            <Button className="rounded-xl px-5 shadow-sm">Login</Button>
+            <Button className="rounded-xl px-5 shadow-sm cursor-pointer">
+              Login
+            </Button>
           </Link>
 
           <button
             type="button"
             onClick={() => setMobileOpen((value) => !value)}
-            className="rounded-lg border px-3 py-1.5 text-sm md:hidden"
+            className="rounded-lg border px-3 py-1.5 text-sm md:hidden cursor-pointer"
           >
             Menu
           </button>
@@ -51,14 +53,14 @@ export function LandingNavbar() {
       {mobileOpen && (
         <div className="border-t bg-background px-4 py-3 md:hidden">
           {navItems.map((item) => (
-            <a
+            <Link
               key={item}
               href="#"
               className="block py-2 text-sm"
               onClick={() => setMobileOpen(false)}
             >
               {item}
-            </a>
+            </Link>
           ))}
         </div>
       )}

@@ -28,15 +28,15 @@ export function HeroSection() {
 
       {/* CTA Buttons */}
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <Link href="/login">
-          <Button className="rounded-xl px-6 py-6 text-base font-semibold shadow-md">
+        <Link href="/auth/login">
+          <Button className="rounded-xl px-6 py-6 text-base font-semibold shadow-md cursor-pointer">
             Login to Dashboard
           </Button>
         </Link>
 
         <Button
           variant="outline"
-          className="rounded-xl border-border bg-card px-6 py-6 text-base font-semibold"
+          className="rounded-xl border-border bg-card px-6 py-6 text-base font-semibold cursor-pointer"
         >
           Book a Demo
         </Button>

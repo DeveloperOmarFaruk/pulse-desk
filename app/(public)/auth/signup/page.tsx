@@ -19,30 +19,7 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Logo } from "@/components/logo/Logo";
-
-export type Role = "agent" | "customer";
-
-const KEY = "pulsedesk_auth";
-
-export type Session = { name: string; email: string; role: Role };
-
-export function getSession(): Session | null {
-  if (typeof window === "undefined") return null;
-  try {
-    const raw = localStorage.getItem(KEY);
-    return raw ? (JSON.parse(raw) as Session) : null;
-  } catch {
-    return null;
-  }
-}
-
-export function setSession(s: Session) {
-  localStorage.setItem(KEY, JSON.stringify(s));
-}
-
-export function clearSession() {
-  localStorage.removeItem(KEY);
-}
+import { Role, setSession } from "@/hooks/auth";
 
 export default function SignupPage() {
   const router = useRouter();

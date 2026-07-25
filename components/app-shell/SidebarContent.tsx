@@ -52,8 +52,12 @@ export function SidebarContent({ role, onNavigate }: SidebarContentProps) {
         {items.map((item) => {
           const active =
             pathname === item.to ||
-            (item.to !== "/" && pathname === `${item.to}/`) ||
-            (item.to !== "/" && pathname.startsWith(`${item.to}/`));
+            (item.to !== "/" &&
+              pathname.startsWith(`${item.to}/`) &&
+              !items.some(
+                (navItem) =>
+                  navItem.to !== item.to && pathname.startsWith(navItem.to),
+              ));
 
           const Icon = item.icon;
 

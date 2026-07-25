@@ -10,7 +10,7 @@ export const CUSTOMER_NAV: NavItem[] = [
   },
   {
     label: "Chat",
-    to: "/chat",
+    to: "/customer/chat",
     icon: MessageSquare,
   },
   {

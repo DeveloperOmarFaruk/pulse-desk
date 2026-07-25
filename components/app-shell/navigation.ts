@@ -5,7 +5,7 @@ import type { NavItem } from "./types";
 export const CUSTOMER_NAV: NavItem[] = [
   {
     label: "Dashboard",
-    to: "/dashboard",
+    to: "/customer",
     icon: LayoutGrid,
   },
   {
